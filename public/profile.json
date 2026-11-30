@@ -1,0 +1,17 @@
+{
+  "handle": "yourbrand",
+  "name": "Your Brand",
+  "category": "Category",
+  "bio": [
+    "Your bio goes here.",
+    "Second line of your bio."
+  ],
+  "link": "yourwebsite.com",
+  "avatar": "",
+  "avatarText": "",
+  "highlights": [
+    { "label": "Highlight", "image": "" },
+    { "label": "Highlight", "image": "" },
+    { "label": "Highlight", "image": "" }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  // IG Grid Planner by Jo & Teo
+  "name": "ig-grid",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

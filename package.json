@@ -1,0 +1,27 @@
+{
+  "name": "ig-grid-planner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "IG Grid Planner by Jo & Teo: an Instagram-style preview of your Notion content calendar.",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "NOTION_TOKEN": {
+        "description": "Your Notion API token (Notion > Settings > Connections > Develop or manage integrations > IG Grid > API token)."
+      },
+      "PROFILE_DB": {
+        "description": "The link of your My Profile table (in your IG Grid Planner page: ••• next to My Profile > Copy link)."
+      },
+      "WIDGET_KEY": {
+        "description": "Make up a password (letters and numbers). Your grid link will end with ?k=this-password."
+      }
+    }
+  }
+}
