@@ -1,259 +1,265 @@
 # IG Grid Planner for Notion
 
-Plan your Instagram feed in Notion and see it as a real Instagram profile: grid, carousels, reels, captions and highlights.
+See your Instagram feed before you post it. Plan your posts in Notion, and this tool shows them like a real Instagram profile: grid, carousels, reels, captions and highlights.
 
-Everything runs on **your own** free accounts. Your posts stay in your Notion, and your grid runs on your Cloudflare. Nobody else holds your data, not even us.
-
-Made by **Jo & Teo** ([@joandteo](https://www.instagram.com/joandteo/)).
+Free. Made by **Jo & Teo** ([@joandteo](https://www.instagram.com/joandteo/)).
 
 ---
 
-## What you get
+## Before you start
 
-- An Instagram-style preview of your feed (3 or 5 columns) with your profile photo, bio and highlights
-- Carousels you can swipe, reels with covers, captions under every post
-- A Content Bank in Notion with a calendar and a Status board: Ideas, To Do, In Progress, Done, Needs Revision, Approved, Scheduled, Posted
-- Drag a post to a new spot and the dates update in Notion
-- Approve, Request revision and comments on each post
+Use a **computer** (not a phone). Set aside about **20 minutes**.
 
-**Setup time:** about 20 minutes, once. **Cost:** free. **Best done on a computer.**
+Open a blank note (Notes app, Google Doc or a Notion page). You will save **3 things** in it:
 
-**Overview of the setup:**
+1. **Key**: a long code from Notion (Step 6)
+2. **Link**: a link from your Notion (Step 8)
+3. **Password**: a password you make up (Step 9)
 
-| Part | What you do | Time |
-|---|---|---|
-| 0 | Create free GitHub and Cloudflare accounts | 5 min |
-| 1 | Copy the Notion template and connect it | 5 min |
-| 2 | Deploy your own IG Grid with one button | 5 min |
-| 3 | Put the grid in Notion | 1 min |
-
-> Tip: keep a note open (Notes app or a Notion page) while you set up. You will copy three things into it: your API token (Step 3), your My Profile link (Step 5) and the password you make up (Step 6).
+Your posts stay in your own Notion and your own free accounts. Nobody else holds your data, not even us.
 
 ---
 
-## Part 0: Create your free accounts (about 5 minutes)
+## PART 1: Make two free accounts
 
-Skip any account you already have.
+### Step 1. Make a GitHub account
 
-### Step A: Create a GitHub account
+GitHub is where your own copy of the tool is saved. You will not need to touch it again.
 
-GitHub stores your own copy of the IG Grid. You do not need to code or open it after setup.
+1. Open [github.com/signup](https://github.com/signup)
+2. Type your **email**, then click **Continue**
+3. Make a **password**, then click **Continue**
+4. Make a **username** (example: yourbrandname), then click **Continue**
+5. Do the small puzzle if it shows up
+6. Check your email. GitHub sends a **code**. Type the code on the page
+7. If GitHub asks questions about you, click **Skip**
 
-1. Go to [github.com/signup](https://github.com/signup).
-2. Enter your **email**, create a **password** and choose a **username** (for example your brand name).
-3. Complete the puzzle check if one appears, then click **Create account** (or **Continue**).
-4. Open your email, find the **launch code** from GitHub and type it in.
-5. If GitHub asks questions about you or your team, you can click **Skip personalization**.
-6. Choose the **Free** plan if asked.
+**You should see:** your GitHub home page. Keep this tab open.
 
-You now have a GitHub account. Stay signed in.
+> Already have GitHub? Skip this step.
 
-### Step B: Create a Cloudflare account
+### Step 2. Make a Cloudflare account
 
-Cloudflare runs your IG Grid on the internet for free.
+Cloudflare is the free service that runs your IG Grid on the internet.
 
-1. Go to [dash.cloudflare.com/sign-up](https://dash.cloudflare.com/sign-up).
-2. Enter your **email** and create a **password**, then click **Sign up**.
-3. Open your email and click the **verify** link from Cloudflare.
-4. If Cloudflare asks what you want to do first (add a website, buy a domain, and so on), you can **skip** it. You do not need a website or a domain.
-5. Stay on the **Free** plan. The IG Grid fits easily in it.
+1. Open [dash.cloudflare.com/sign-up](https://dash.cloudflare.com/sign-up)
+2. Type your **email** and make a **password**
+3. Click **Sign up**
+4. Check your email and click the **verify** link from Cloudflare
+5. If Cloudflare asks you to add a website or buy a domain, **skip it**. You do not need one
 
-You now have a Cloudflare account. Stay signed in.
+**You should see:** the Cloudflare dashboard (a page with a menu on the left). Keep this tab open.
+
+> Already have Cloudflare? Skip this step.
 
 ---
 
-## Part 1: Notion (about 5 minutes)
+## PART 2: Set up your Notion
 
-### Step 1: Duplicate the template
+### Step 3. Copy the planner into your Notion
 
-1. Open the [IG Grid Planner page](https://bronzed-throne-481.notion.site/IG-Grid-Planner-by-Jo-Teo-428fa6b1be8a81f78ea9ee14b23f627f) and click **IG Grid Planner (Template)**.
-2. Click **Duplicate** at the top right of the page.
-3. Choose your Notion workspace. A copy opens in your own Notion, inside **Private** in your sidebar.
+1. Open the [IG Grid Planner page](https://bronzed-throne-481.notion.site/IG-Grid-Planner-by-Jo-Teo-428fa6b1be8a81f78ea9ee14b23f627f)
+2. Click **IG Grid Planner (Template)**
+3. At the top right, click **Duplicate**
+4. If Notion asks, sign in and pick your workspace
 
-> Everything below happens in **your copy**.
+**You should see:** a page called **IG Grid Planner** in your own Notion (left sidebar, under Private).
 
-### Step 2: Fill in your profile
+### Step 4. Add your Instagram details
 
-1. In your copy, click the row **My Brand** in the **My Profile** table.
-2. Click **View details** (the side panel) and fill in:
-   - **IG Handle**: your username, without the @
-   - **Display Name**: the bold name on your profile
-   - **Category**: the small gray line under your name, for example Coffee Shop or Photographer
-   - **Bio**: Shift + Enter for a new line
-   - **Website** (optional)
-   - **Profile Photo**: upload your profile picture
-3. You can rename **My Brand** to your brand name.
+1. In your IG Grid Planner, you will see a small table called **My Profile** with one row: **My Brand**
+2. Click **My Brand** to open it
+3. At the top, click **View details**
+4. Fill in:
+   - **IG Handle**: your Instagram username, no @ (example: yourbrand)
+   - **Display Name**: your brand name
+   - **Category**: what you do (example: Coffee Shop)
+   - **Bio**: your Instagram bio
+   - **Profile Photo**: click it and upload your profile picture
 
-### Step 3: Create your Notion connection
+**You should see:** your details on the right side of the My Brand page.
 
-This is the key that lets your grid read your planner.
+### Step 5. Make your Notion key
 
-1. In Notion, click **Settings** (bottom left of the sidebar).
-2. Click **Connections**, then **Develop or manage integrations**.
-   (Or open [notion.so/profile/integrations](https://www.notion.so/profile/integrations) in your browser.)
-3. Click **New connection**.
-4. Fill in the form:
-   - **Connection name:** `IG Grid`
-   - **Workspace:** your workspace
-   - **Authentication:** **API token**
-5. Click **Create connection**. The connection page opens.
-6. In the **Configuration** tab, scroll to **Capabilities** and tick:
+This key lets the IG Grid read your planner. You make it once.
+
+1. Open [notion.so/profile/integrations](https://www.notion.so/profile/integrations) in a new tab
+2. Click **New connection** (or **New integration**)
+3. In **Name**, type: `IG Grid`
+4. In **Workspace**, pick the workspace where you copied the planner
+5. If there is a choice, pick **API token** (or **Internal**)
+6. Click **Create connection** (or **Save**)
+
+**You should see:** a page called **IG Grid** with tabs at the top (Configuration, Content access).
+
+### Step 6. Turn on the right options and copy the key
+
+Still on the **IG Grid** page:
+
+1. Click the **Configuration** tab
+2. Find **Capabilities**. Make sure these have a check:
    - Read content
    - Update content
    - Read comments
    - Insert comments
-   - Under User capabilities: **No user information**
+3. Under **User capabilities**, pick **No user information**
+4. Find **API token** (a line of dots). On the right, click the **copy icon** (looks like two squares)
+5. Paste it into your note and label it **Key**
 
-   The changes save on their own.
-7. Scroll up to **API token**. Click the **copy icon** (the last icon, two squares) and paste it into your note.
+> Keep the key private. Do not post it or send it to anyone. You only paste it into Cloudflare in Step 9.
 
-> Your API token works like a password. Do not post it, send it in chat, or share screenshots of it. You only paste it into Cloudflare in Step 6.
+**You should see:** a long code in your note that starts with `ntn_`.
 
-### Step 4: Give the connection access to your planner
+### Step 7. Let the key open your planner
 
-1. On the same IG Grid connection page, click the **Content access** tab.
-2. Click **Edit access**.
-3. In the search box, type **IG Grid Planner**.
-4. Click your copy of **IG Grid Planner** so it is ticked.
-5. Click **Save**.
+Still on the **IG Grid** page:
 
-The connection can now read your profile, Content Bank and Highlights, and nothing else in your Notion.
+1. Click the **Content access** tab
+2. Click **Edit access**
+3. In the search box, type: `IG Grid Planner`
+4. Click your **IG Grid Planner** so it gets a check
+5. Click **Save**
 
-### Step 5: Copy the link of your My Profile table
+**You should see:** IG Grid Planner listed under Content access.
 
-1. Open your copy of **IG Grid Planner**.
-2. Hover the **My Profile** table. Click **•••** next to its title.
-3. Click **Copy link** and paste it into your note.
+### Step 8. Copy the link of your My Profile table
+
+1. Go back to your **IG Grid Planner** page in Notion
+2. Move your mouse over the **My Profile** table
+3. Click the **three dots (•••)** next to the words My Profile
+4. Click **Copy link**
+5. Paste it into your note and label it **Link**
+
+> Not sure you clicked the right dots? You can also copy the link of the IG Grid Planner page itself (**Share** at the top right > **Copy link**). Both work.
+
+**You should see:** a link in your note that starts with `https://www.notion.so/` or `https://app.notion.com/`.
 
 ---
 
-## Part 2: Your own IG Grid on Cloudflare (about 5 minutes)
+## PART 3: Turn on your IG Grid
 
-### Step 6: Deploy with one button
+### Step 9. Click the Deploy button
 
-Click this button (it opens Cloudflare):
+1. Click this button:
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/mediasolutionsjoteo-cmd/IG-Grid-Planner-for-Notion-by-Jo-Teo)
+   [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/mediasolutionsjoteo-cmd/IG-Grid-Planner-for-Notion-by-Jo-Teo)
 
-Then follow the screens. Labels can differ a little from what you see here.
+2. Sign in to **Cloudflare** if it asks (the account from Step 2)
+3. If it asks to connect **GitHub**, click **Connect** and then **Authorize** (the account from Step 1)
+4. You will see a form. Leave the names as they are
+5. Find the 3 boxes and fill them in from your note:
 
-1. **Sign in to Cloudflare** if asked (the account from Step B).
-2. **Connect GitHub:** next to Git account, click **Connect GitHub** (or **Add account**).
-   - A GitHub window opens. Click **Authorize** (or **Install & Authorize**) to let Cloudflare create your copy.
-   - If GitHub asks where to install, choose your account and **All repositories** or **Only select repositories**. Both work.
-   - You return to Cloudflare.
-3. **Names:** keep the suggested project name `ig-grid` and repository name. You can make the repository **private** if the option is shown.
-4. **Settings (variables and secrets):** fill in the three fields from your note:
-
-   | Field | What to paste |
+   | Box name | What to paste |
    |---|---|
-   | `NOTION_TOKEN` | Your API token from Step 3 |
-   | `PROFILE_DB` | Your My Profile link from Step 5 |
-   | `WIDGET_KEY` | A password you make up now: letters and numbers only, no spaces (for example `grid2026mybrand`). Save it in your note. |
+   | **NOTION_TOKEN** | your **Key** (starts with `ntn_`) |
+   | **PROFILE_DB** | your **Link** (from Step 8) |
+   | **WIDGET_KEY** | make up a **Password** now: letters and numbers only, no spaces (example: `mygrid2026`). Save it in your note |
 
-5. Leave the build settings as they are.
-6. Click **Create and deploy** (or **Deploy**).
-7. Wait about 1 to 2 minutes while Cloudflare builds. You will see a log and then a **Success** message.
+6. Click **Create and deploy** (or **Deploy**)
+7. Wait 1 to 2 minutes
 
-> First time on Cloudflare Workers? Cloudflare may ask you to pick a **workers.dev subdomain** (for example `mybrand`). Choose any free name. It becomes part of your link.
+> If Cloudflare asks you to choose a **subdomain**, type any name you like (example: your brand name). It becomes part of your link.
 
-### Step 7: Open your IG Grid
+**You should see:** a **Success** message and a link that ends with **workers.dev**.
 
-1. When the deploy succeeds, Cloudflare shows your address, for example:
+### Step 10. Make your IG Grid link
 
-   `https://ig-grid.mybrand.workers.dev`
+Your IG Grid link = the **workers.dev link** + `/?k=` + your **Password**.
 
-   (Later you can find it in Cloudflare: **Workers & Pages** > **ig-grid**, at the top of the page.)
+Example:
 
-2. Your **IG Grid link** is that address plus `/?k=` and your WIDGET_KEY password:
+- workers.dev link: `https://ig-grid.yourbrand.workers.dev`
+- Password: `mygrid2026`
+- Your IG Grid link: `https://ig-grid.yourbrand.workers.dev/?k=mygrid2026`
 
-   `https://ig-grid.mybrand.workers.dev/?k=grid2026mybrand`
+1. Make your link the same way
+2. Open it in a new tab
 
-3. Open your IG Grid link in a new tab. You should see your profile and an empty grid.
-4. Save your IG Grid link in your note.
+**You should see:** your Instagram profile (photo, name, bio) and an empty grid.
 
----
-
-## Part 3: Put it in Notion (1 minute)
-
-### Step 8: Embed your grid
-
-1. Open **My Brand** in your planner.
-2. Click the line **Paste your IG Grid link here** and delete the text.
-3. Type `/embed` and press Enter.
-4. Paste your IG Grid link from Step 7 and click **Embed link**.
-5. Drag the bottom edge of the embed down to make it taller.
-
-Done! Your planner is ready.
+> Lost the workers.dev link? In Cloudflare, click **Workers & Pages** on the left, then **ig-grid**. It is at the top.
 
 ---
 
-## How to use it
+## PART 4: Show the grid inside Notion
 
-**Add a post**
-1. In the **Content Bank**, click **New**.
-2. Fill in **Name**, **Date**, **Content Type** (Static, Carousel or Reel) and **Caption**.
-3. Open the card and drop your photos inside it, top to bottom. For a carousel, that is the slide order.
-4. Click **Refresh** on your grid.
+### Step 11. Put the grid in your planner
 
-**Reels**
-1. Set Content Type to **Reel**.
-2. Upload the cover in **Reel Cover**.
-3. Drop the video inside the card.
+1. Open **My Brand** in your Notion planner
+2. Find the line that says **Paste your IG Grid link here**
+3. Delete that line
+4. Type `/embed` and press **Enter**
+5. Paste your IG Grid link (from Step 10)
+6. Click **Embed link**
+7. Drag the bottom edge of the box down to make it bigger
 
-> The Notion Free plan allows files up to 5 MB. Export videos at 720p or compress them first.
-
-**Highlights**
-Open **Highlights** at the top of My Brand. Add one row per highlight: **Name**, **Cover** (the circle), **Stories** (photos or videos shown one by one) and **Order** (1 = first).
-
-**Workflow**
-Ideas → To Do → In Progress → Done → Approved (or Needs Revision, then back to Done) → Scheduled → Posted.
-Clicking **Approve** or **Request revision** on a post in the grid moves its card for you.
-
-**Rearrange your feed**
-On a computer, drag a post to a new spot. It moves there and the dates update in Notion. Give your posts a Date first.
+**You should see:** your Instagram grid inside Notion. You are done!
 
 ---
 
-## Change a setting later
+## How to use it every day
 
-1. Go to [dash.cloudflare.com](https://dash.cloudflare.com) and open **Workers & Pages** > **ig-grid**.
-2. Click **Settings** > **Variables and Secrets**.
-3. Edit `NOTION_TOKEN`, `PROFILE_DB` or `WIDGET_KEY`.
-4. Click **Deploy** (or **Save and deploy**) so the change is used.
+### Add a post
 
-If you change `WIDGET_KEY`, your IG Grid link changes too: update the embed in Notion (Step 8).
+1. In **Content Bank**, click **New**
+2. Type a **Name**
+3. Pick a **Date**
+4. Pick a **Content Type**: Static, Carousel or Reel
+5. Type your **Caption**
+6. Open the card and **drag your photos inside it**, one under the other (this is the slide order)
+7. Click **Refresh** on your grid
+
+### Add a reel
+
+1. Set **Content Type** to **Reel**
+2. In **Reel Cover**, upload the cover photo
+3. Open the card and drag the **video** inside it
+
+> Notion Free allows files up to **5 MB**. Make videos smaller before uploading (export at 720p).
+
+### Add highlights
+
+1. Open **Highlights** at the top of My Brand
+2. Click **New**
+3. Fill in **Name**, **Cover** (picture in the circle), **Stories** (photos or videos) and **Order** (1 = first)
+
+### Move a post through your process
+
+Ideas → To Do → In Progress → Done → Approved (or Needs Revision, then back to Done) → Scheduled → Posted
+
+Click **Approve** or **Request revision** on a post in the grid, and the card moves for you.
+
+### Change the order of your feed
+
+On a computer, drag a post to a new spot in the grid. The dates change in Notion too. (Your posts need a Date first.)
 
 ---
 
-## Troubleshooting
+## Something not working?
 
-**"This link is missing its key"**
-Your link needs `/?k=` plus your exact WIDGET_KEY, with no spaces.
+| What you see | What to do |
+|---|---|
+| "This link is missing its key" | Check your link ends with `/?k=` and your exact Password |
+| "WIDGET_KEY is not set" or "PROFILE_DB is not set" | In Cloudflare: Workers & Pages > ig-grid > Settings > Variables and Secrets. Add the missing one, then click Deploy |
+| "Your My Profile table is empty" | Keep the My Brand row in My Profile |
+| An error about Notion | Do Step 7 again, and check you copied the whole Key |
+| A post does not show | Make sure it is inside Content Bank in My Brand, then click Refresh |
+| Photos do not show | Photos must be inside the card. Wait a few seconds after Refresh |
 
-**"WIDGET_KEY is not set" or "PROFILE_DB is not set"**
-Add the missing setting (see Change a setting later), then deploy again.
+### Change your Key, Link or Password later
 
-**"Your My Profile table is empty"**
-Keep one row (My Brand) in the My Profile table.
+1. Open [dash.cloudflare.com](https://dash.cloudflare.com)
+2. Click **Workers & Pages** > **ig-grid**
+3. Click **Settings** > **Variables and Secrets**
+4. Change the one you need, then click **Deploy**
 
-**An error about Notion**
-Check Step 4 (the connection needs access to your IG Grid Planner page) and that the whole API token was pasted (it is long).
-
-**The deploy failed**
-Open the deploy log in Cloudflare and click **Retry** (or deploy again from the ig-grid page). If it fails again, check that the three settings are filled in.
-
-**A post does not show up**
-It must be in the Content Bank inside My Brand. Click Refresh on the grid.
-
-**Photos do not show**
-Photos must be inside the card (or in Reel Cover for reels). They load a few seconds after the list. Files over 5 MB cannot be uploaded on the Notion Free plan.
+If you change your Password, your IG Grid link changes too. Do Step 11 again with the new link.
 
 ---
 
-## Want us to set it up for you?
+## Want us to do it for you?
 
-Short on time? Jo & Teo can set it up for you, on your own accounts. Send us a DM on Instagram: [@joandteo](https://www.instagram.com/joandteo/).
+Short on time? Jo & Teo can set it up for you. Send us a DM on Instagram: [@joandteo](https://www.instagram.com/joandteo/).
 
 ---
 
