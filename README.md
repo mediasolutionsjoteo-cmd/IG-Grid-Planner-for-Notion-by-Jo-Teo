@@ -84,27 +84,38 @@ Cloudflare is the free service that runs your IG Grid on the internet.
 This key lets the IG Grid read your planner. You make it once.
 
 1. Open [notion.so/profile/integrations](https://www.notion.so/profile/integrations) in a new tab
-2. Click **New connection** (or **New integration**)
-3. In **Name**, type: `IG Grid`
-4. In **Workspace**, pick the workspace where you copied the planner
-5. If there is a choice, pick **API token** (or **Internal**)
-6. Click **Create connection** (or **Save**)
+   (Or in Notion: **Settings** > **Connections** > **Develop or manage integrations**)
+2. Click the **+ New** button (it may say **New connection** or **New integration**)
+3. Fill in the form:
 
-**You should see:** a page called **IG Grid** with tabs at the top (Configuration, Content access).
+   | The box says | What to put |
+   |---|---|
+   | **Name** (or Integration name) | `IG Grid` |
+   | **Logo** | Skip it |
+   | **Associated workspace** (or Workspace) | Pick the workspace where you copied the planner in Step 3 |
+   | **Type** (only if you see it) | Pick **Internal** |
+
+4. Click **Save** (or **Create**)
+5. If a small box pops up, click **Configure integration settings** (or close it)
+
+**You should see:** a page called **IG Grid** with tabs or sections like **Configuration** and **Access** (or **Content access**).
 
 ### Step 6. Turn on the right options and copy the key
 
 Still on the **IG Grid** page:
 
 1. Click the **Configuration** tab
-2. Find **Capabilities**. Make sure these have a check:
-   - Read content
-   - Update content
-   - Read comments
-   - Insert comments
+2. Find **Capabilities**. Make sure these have a check (put a check if not):
+   - **Read content**
+   - **Update content**
+   - **Read comments**
+   - **Insert comments**
+   - Insert content: can stay as it is
 3. Under **User capabilities**, pick **No user information**
-4. Find **API token** (a line of dots). On the right, click the **copy icon** (looks like two squares)
-5. Paste it into your note and label it **Key**
+4. If you changed anything, click **Save** at the bottom
+5. Find the box with a line of dots `••••••••`. Its name is **Internal Integration Secret** (or **API token**)
+6. Click **Show**, then click **Copy** (or the copy icon, two small squares)
+7. Paste it into your note and label it **Key**
 
 > Keep the key private. Do not post it or send it to anyone. You only paste it into Cloudflare in Step 9.
 
@@ -114,13 +125,15 @@ Still on the **IG Grid** page:
 
 Still on the **IG Grid** page:
 
-1. Click the **Content access** tab
-2. Click **Edit access**
+1. Click the **Access** tab (or **Content access**)
+2. Click **Edit access** (or **Select pages**)
 3. In the search box, type: `IG Grid Planner`
 4. Click your **IG Grid Planner** so it gets a check
-5. Click **Save**
+5. Click **Save** (or **Update access**)
 
-**You should see:** IG Grid Planner listed under Content access.
+**You should see:** IG Grid Planner listed on that tab.
+
+> No Access tab? Do it from the page instead: open your **IG Grid Planner** page, click **•••** at the top right, scroll down to **Connections** (or **Add connections**), search `IG Grid`, click it, then click **Confirm**.
 
 ### Step 8. Copy the link of your My Profile table
 
@@ -146,21 +159,42 @@ Still on the **IG Grid** page:
 
 2. Sign in to **Cloudflare** if it asks (the account from Step 2)
 3. If it asks to connect **GitHub**, click **Connect** and then **Authorize** (the account from Step 1)
-4. You will see a form. Leave the names as they are
-5. Find the 3 boxes and fill them in from your note:
 
-   | Box name | What to paste |
-   |---|---|
-   | **NOTION_TOKEN** | your **Key** (starts with `ntn_`) |
-   | **PROFILE_DB** | your **Link** (from Step 8) |
-   | **WIDGET_KEY** | make up a **Password** now: letters and numbers only, no spaces (example: `mygrid2026`). Save it in your note |
+You will now see one long form. Go from top to bottom. Here is every part of it and what to do:
 
-6. Click **Create and deploy** (or **Deploy**)
-7. Wait 1 to 2 minutes
+**Top part (names and GitHub): do not change anything.**
 
-> If Cloudflare asks you to choose a **subdomain**, type any name you like (example: your brand name). It becomes part of your link.
+| What you see | What to do |
+|---|---|
+| Your GitHub account | Leave it. It is the account from Step 1 |
+| A repository name (often `ig-grid` or `IG-Grid-Planner...`) | Leave it |
+| A checkbox about a **private** repository | Leave it as it is |
+| A project or Worker name (`ig-grid`) | Leave it |
+| **Build command** / **Deploy command** (sometimes under **Advanced settings**) | Leave them. Do not type anything |
 
-**You should see:** a **Success** message and a link that ends with **workers.dev**.
+**Bottom part: Variables (or Secrets). This is the important part.**
+
+Here you will see **3 boxes**. The name above each box is written in CAPITAL LETTERS with an underscore, like a code. That is normal. These "variables" are just the 3 things in your note. Under each name there is a short gray hint.
+
+| The box says | What it means | What you paste in the box | Example of what it looks like |
+|---|---|---|---|
+| **NOTION_TOKEN** | Your Notion key | your **Key** from your note | `ntn_4k2...` (a long code, about 50 letters and numbers) |
+| **PROFILE_DB** | Where your profile table is | your **Link** from your note | `https://www.notion.so/My-Profile-1a2b3c...` |
+| **WIDGET_KEY** | The password of your grid | make up a **Password** now: small letters and numbers only, no spaces. Write it in your note | `mygrid2026` |
+
+Tips for these boxes:
+- Paste only the code or link. No spaces before or after, no quotes, no label like "Key:"
+- If a box already has text in it (like `your-notion-token`), **delete that text first**, then paste yours
+- If there is a small choice next to a box like **Text / Secret**, pick **Secret**
+
+4. At the very bottom, click the big blue button (**Create and deploy**, or **Deploy**)
+5. Wait 1 to 2 minutes. Do not close the page
+
+> If Cloudflare asks you to choose a **subdomain**, type any short name you like (example: your brand name, small letters). It becomes part of your link.
+
+**You should see:** a message that it worked, and a link that ends with **workers.dev**. Copy that link into your note.
+
+> If the page only shows "building" for a long time, click **Workers & Pages** on the left, then **ig-grid**. The link ending in **workers.dev** is shown there.
 
 ### Step 10. Make your IG Grid link
 

@@ -14,13 +14,13 @@
   "cloudflare": {
     "bindings": {
       "NOTION_TOKEN": {
-        "description": "Your Notion API token (Notion > Settings > Connections > Develop or manage integrations > IG Grid > API token)."
+        "description": "Paste your **Key** from Step 6 of the guide (the long code from Notion that starts with ntn_)."
       },
       "PROFILE_DB": {
-        "description": "The link of your My Profile table (in your IG Grid Planner page: ••• next to My Profile > Copy link)."
+        "description": "Paste your **Link** from Step 8 of the guide (the link of your My Profile table in Notion)."
       },
       "WIDGET_KEY": {
-        "description": "Make up a password (letters and numbers). Your grid link will end with ?k=this-password."
+        "description": "Make up a **Password**: small letters and numbers only, no spaces (example: mygrid2026). Write it down. Your grid link will end with /?k=your-password"
       }
     }
   }
