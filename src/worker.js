@@ -7,6 +7,7 @@ import * as review from '../functions/api/review.js';
 import * as reorder from '../functions/api/reorder.js';
 import * as swap from '../functions/api/swap.js';
 import * as clients from '../functions/api/clients.js';
+import * as pin from '../functions/api/pin.js';
 
 const routes = {
   '/api/posts': posts,
@@ -16,6 +17,7 @@ const routes = {
   '/api/reorder': reorder,
   '/api/swap': swap,
   '/api/clients': clients,
+  '/api/pin': pin,
 };
 
 export default {

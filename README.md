@@ -263,6 +263,16 @@ Ideas → To Do → In Progress → Done → Approved (or Needs Revision, then b
 
 Click **Approve** or **Request revision** on a post in the grid, and the card moves for you.
 
+> A post shows in the grid only when it has a **Date**. Ideas without a date stay hidden until you plan them.
+
+### Pin a post (up to 3)
+
+1. Click a post in your grid
+2. Click **Pin post**. It moves to the top of the grid with a pin icon
+3. To remove it, open it again and click **Unpin post**
+
+The first time you pin, a **Pinned** checkbox column is added to your Content Bank. You can also tick it there.
+
 ### Change the order of your feed
 
 On a computer, drag a post to a new spot in the grid. The dates change in Notion too. (Your posts need a Date first.)

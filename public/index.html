@@ -92,7 +92,13 @@
     display:flex;align-items:flex-end;padding:12px;font-size:12px;line-height:1.35}
   .hov span{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
   @media (hover:hover){.tile:hover .hov{opacity:1}}
+  .credit{text-align:center;font-size:11px;color:var(--muted);padding:28px 0 0}
+  .credit a{color:var(--muted);font-weight:600}
   .tile.dragging{opacity:.35}
+  .pinb{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font:inherit;font-size:12px;font-weight:600;padding:6px 12px;
+    border-radius:8px;border:1px solid var(--line,#dbdbdb);background:#fff;color:var(--ink);cursor:pointer}
+  .pinb svg{width:14px;height:14px}
+  .pinb.on{background:var(--soft)}
   .tile.over{box-shadow:inset 0 0 0 3px var(--accent)}
   .empty{padding:60px 16px;text-align:center;color:var(--muted)}
   .empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
@@ -161,8 +167,6 @@
   .story-top{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:8px;padding:14px;color:#fff;font-size:13px;
     background:linear-gradient(rgba(0,0,0,.45),transparent)}
   .story-top span:last-child{opacity:.8}
-  .credit{text-align:center;font-size:11px;color:var(--muted);padding:28px 0 0}
-  .credit a{color:var(--muted);font-weight:600}
   /* client review */
   .rv{position:absolute;top:8px;left:8px;display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;
     padding:3px 8px 3px 6px;border-radius:999px;color:#fff;letter-spacing:.2px}
@@ -265,6 +269,7 @@
   };
 
   ICON.check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  ICON.pin = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.6 2.4a1 1 0 0 0-1.6.3l-1.1 2.4-4.4 3.4-3.2-.4a1 1 0 0 0-.8 1.7l3.6 3.6-5 5.4a.8.8 0 0 0 1.1 1.1l5.4-5 3.6 3.6a1 1 0 0 0 1.7-.8l-.4-3.2 3.4-4.4 2.4-1.1a1 1 0 0 0 .3-1.6Z"/></svg>';
   ICON.pen = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 20h4L19 9l-4-4L4 16Z"/></svg>';
 
   let profile = {}, posts = [], view = [], cur = -1, sample = false, role = 'owner', reviseMode = false;
@@ -339,13 +344,13 @@
     else if (m) inner = `<img src="${esc(m.url)}" alt="${esc(p.name)}" loading="lazy">`;
     else inner = phHTML(p, i);
     const multi = (p.media || []).length > 1 || p.type === 'Carousel';
-    const icon = p.type === 'Reel' ? ICON.reel : multi ? ICON.carousel : '';
+    const icon = p.pinned ? ICON.pin : p.type === 'Reel' ? ICON.reel : multi ? ICON.carousel : '';
     const cap = p.caption ? p.caption : p.name;
     const rv = p.review === 'approved' ? `<span class="rv approved">${ICON.check}Approved</span>`
       : p.review === 'revise' ? `<span class="rv revise">${ICON.pen}Revise</span>` : '';
-    return `<div class="tile" tabindex="0" draggable="${role === 'owner'}" data-i="${i}" role="button" aria-label="${esc(p.name)}">
+    return `<div class="tile" tabindex="0" draggable="${role === 'owner' && !p.pinned}" data-i="${i}" role="button" aria-label="${esc(p.name)}">
       ${inner}${rv}
-      ${state.tab === 'reels' ? `<span class="playc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>`
+      ${state.tab === 'reels' && !p.pinned ? `<span class="playc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>`
         : icon ? `<span class="ico ${m || p.thumb ? '' : 'dark'}">${icon}</span>` : ''}
       <span class="meta"><span class="st ${esc(p.status)}">${esc(p.status || '')}</span>${p.date ? `<span class="dt">${fmtDate(p.date)}</span>` : ''}</span>
       <span class="hov"><span>${esc(cap)}</span></span>
@@ -374,16 +379,19 @@
       t.onclick = () => openPost(i);
       t.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPost(i); } };
       if (role !== 'owner') return;
-      t.ondragstart = (e) => { t.classList.add('dragging'); e.dataTransfer.setData('text/plain', String(i)); e.dataTransfer.effectAllowed = 'move'; };
+      t.ondragstart = (e) => { if (view[i]?.pinned) { e.preventDefault(); return; } t.classList.add('dragging'); e.dataTransfer.setData('text/plain', String(i)); e.dataTransfer.effectAllowed = 'move'; };
       t.ondragend = () => t.classList.remove('dragging');
       t.ondragover = (e) => { e.preventDefault(); t.classList.add('over'); };
       t.ondragleave = () => t.classList.remove('over');
-      t.ondrop = (e) => { e.preventDefault(); t.classList.remove('over'); const from = +e.dataTransfer.getData('text/plain'); if (from !== i) move(from, i); };
+      t.ondrop = (e) => { e.preventDefault(); t.classList.remove('over'); const from = +e.dataTransfer.getData('text/plain');
+        if (view[i]?.pinned) { toast('Pinned posts stay on top. Unpin it first to move it'); return; }
+        if (from !== i) move(from, i); };
     });
   }
 
   function sortPosts() {
     posts.sort((a, b) => {
+      if (!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1;
       if (a.date && b.date) return a.date < b.date ? 1 : a.date > b.date ? -1 : 0;
       if (a.date) return -1; if (b.date) return 1;
       return (b.created || '').localeCompare(a.created || '');
@@ -393,10 +401,13 @@
   // Drag a post to a new spot: the post moves there and the dates stay in their slots
   // (newest date first, like the grid). Posts after the last date slot get no date.
   async function move(from, to) {
-    const list = [...view];
-    const [it] = list.splice(from, 1);
-    list.splice(to, 0, it);
-    const slots = view.map(p => p.date).filter(Boolean).sort((a, b) => b.localeCompare(a));
+    const free = view.filter(p => !p.pinned);
+    const a = free.indexOf(view[from]), b = free.indexOf(view[to]);
+    if (a < 0 || b < 0) return;
+    const list = [...free];
+    const [it] = list.splice(a, 1);
+    list.splice(b, 0, it);
+    const slots = free.map(p => p.date).filter(Boolean).sort((a, b) => b.localeCompare(a));
     if (!slots.length) { toast('Add a Date to these posts in Notion first, then drag to rearrange'); return; }
     const changes = [];
     list.forEach((p, k) => { const nd = k < slots.length ? slots[k] : null; if (nd !== p.date) changes.push({ p, old: p.date, date: nd }); });
@@ -413,6 +424,23 @@
     } catch (err) {
       changes.forEach(c => { c.p.date = c.old; });
       sortPosts(); renderGrid();
+      toast('Not saved: ' + err.message);
+    }
+  }
+
+  // Pin up to 3 posts to the top of the grid (saved in the card's Pinned checkbox in Notion).
+  async function togglePin(p) {
+    const on = !p.pinned;
+    if (on && posts.filter(x => x.pinned).length >= 3) { toast('You can pin up to 3 posts. Unpin one first'); return; }
+    p.pinned = on; closePost(); sortPosts(); renderGrid();
+    toast(on ? 'Pinning...' : 'Unpinning...');
+    try {
+      const r = await fetch(api('/api/pin'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: p.id, pinned: on }) });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error || 'Could not save');
+      toast(sample ? (on ? 'Pinned (sample only)' : 'Unpinned (sample only)') : on ? 'Pinned to the top of the grid' : 'Unpinned');
+    } catch (err) {
+      p.pinned = !on; sortPosts(); renderGrid();
       toast('Not saved: ' + err.message);
     }
   }
@@ -564,6 +592,7 @@
         <div class="s-foot">
           <div class="tags"><span class="st ${esc(p.status)}">${esc(p.status || '')}</span>${p.type ? `<span class="tg">${esc(p.type)}</span>` : ''}${p.pillar ? `<span class="tg">${esc(p.pillar)}</span>` : ''}${many ? `<span class="tg">${media.length} slides</span>` : ''}</div>
           <div class="when">${fmtLong(p.date)}</div>
+          ${role === 'owner' ? `<button class="pinb ${p.pinned ? 'on' : ''}" id="bPin">${ICON.pin}${p.pinned ? 'Unpin post' : 'Pin post'}</button>` : ''}
           <div class="rv-state ${p.review || ''}" id="rvs">${reviewLabel(p)}</div>
           <div class="acts">
             <button class="btn ok" id="bApprove">${p.review === 'approved' ? 'Approved' : 'Approve'}</button>
@@ -577,6 +606,7 @@
         </div>
       </div>`;
     wireReview(p);
+    if ($('bPin')) $('bPin').onclick = () => togglePin(p);
     loadComments(p);
     $('ov').classList.add('open');
     $('pp').hidden = i <= 0; $('pn').hidden = i >= view.length - 1;
@@ -686,7 +716,7 @@
       if (j.profile) { profile = { ...profile, ...j.profile }; renderProfile(); }
       if (role === 'owner' && !sample && !teamLoaded) loadTeamBar(j.client);
       $('note').textContent = role === 'owner'
-        ? 'Drag a post onto another post to swap their dates. Click a post to see the caption, comments and approval.'
+        ? 'Drag a post to a new spot to change its date. Open a post to pin it (up to 3). Posts without a Date stay hidden.'
         : 'Click a post to see it full size, then Approve, Request revision, or leave a comment.';
       $('sample').hidden = !sample;
       sortPosts(); renderGrid();
