@@ -32,7 +32,9 @@
   .stats b{font-weight:600}
   .pname{font-weight:600}
   .pcat{color:var(--muted)}
-  .pbio{white-space:pre-line}
+  .pbio{white-space:pre-wrap;word-wrap:break-word}
+  .pbio a{color:var(--link);text-decoration:none}
+  .pbio a.tag{color:var(--tag)}
   .plink{color:var(--link);font-weight:600;text-decoration:none}
 
   /* highlights */
@@ -292,16 +294,28 @@
   const PERSON = '<svg viewBox="0 0 24 24" width="55%" height="55%" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21a8.5 8.5 0 0 1 17 0Z"/></svg>';
   const avatarText = () => profile.avatar ? '' : (profile.avatarText ? esc(profile.avatarText) : PERSON);
 
+  // 1234 -> 1,234; text like 12.5K stays as typed.
+  const fmtNum = (v) => /^\d+$/.test(String(v).trim()) ? Number(v).toLocaleString('en-US') : String(v);
+  // Bio like Instagram: links, emails, @mentions and #hashtags are clickable, everything else exactly as typed.
+  function bioHTML(s) {
+    return esc(s).replace(/([\w.+-]+@[\w-]+(?:\.[\w-]+)+)|(https?:\/\/[^\s<]+|www\.[^\s<]+|[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|net|org|co|ph|io|me|shop|store|link|page|site|bio|ee|ly|gg|to|app|xyz|online|studio|ca|au|uk|us|info|biz|tv)(?:\/[^\s<]*)?)|(^|[\s(])@([\w.]+)|(^|[\s(])#(\w+)/gi,
+      (m, mail, url, p1, user, p2, tag) => {
+        if (mail) return `<a href="mailto:${mail}">${mail}</a>`;
+        if (url) { const href = /^https?:/i.test(url) ? url : 'https://' + url; return `<a href="${href}" target="_blank" rel="noopener">${url}</a>`; }
+        if (user) return `${p1}<a href="https://www.instagram.com/${user.replace(/\.$/, '')}/" target="_blank" rel="noopener">@${user}</a>`;
+        return `${p2}<a class="tag" href="https://www.instagram.com/explore/tags/${tag}/" target="_blank" rel="noopener">#${tag}</a>`;
+      });
+  }
   function renderProfile() {
     $('prof').innerHTML = `
       <div class="av"><div class="av-in" ${avatarStyle()}>${avatarText()}</div></div>
       <div>
         <div class="p-top"><span class="handle">${esc(profile.handle)}</span>
           <button class="pill" id="refresh">Refresh</button></div>
-        <div class="stats"><span><b id="count">${view.length}</b> posts</span></div>
+        <div class="stats"><span><b id="count">${view.length}</b> posts</span>${profile.followers ? `<span><b>${esc(fmtNum(profile.followers))}</b> followers</span>` : ''}${profile.following ? `<span><b>${esc(fmtNum(profile.following))}</b> following</span>` : ''}</div>
         <div class="pname">${esc(profile.name)}</div>
         ${profile.category ? `<div class="pcat">${esc(profile.category)}</div>` : ''}
-        <div class="pbio">${esc((profile.bio || []).join('\n'))}</div>
+        <div class="pbio">${bioHTML((profile.bio || []).join('\n'))}</div>
         ${profile.link ? `<a class="plink" href="https://${esc(profile.link.replace(/^https?:\/\//,''))}" target="_blank" rel="noopener">${esc(profile.link)}</a>` : ''}
       </div>`;
     $('refresh').onclick = () => load(true);

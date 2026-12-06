@@ -73,8 +73,9 @@ Cloudflare is the free service that runs your IG Grid on the internet.
 4. Fill in:
    - **IG Handle**: your Instagram username, no @ (example: yourbrand)
    - **Display Name**: your brand name
-   - **Category**: what you do (example: Coffee Shop)
-   - **Bio**: your Instagram bio
+   - **Category**: what you do (example: Coffee Shop). Leave it empty if it is already in your Bio
+   - **Bio**: your WHOLE Instagram bio in one box, exactly like on Instagram. Press **Shift+Enter** for a new line. Spaces, emojis, @names, #hashtags, emails and links all show like on Instagram
+   - **Followers** and **Following**: type them like Instagram shows them (example: 1,234 or 12.5K)
    - **Profile Photo**: click it and upload your profile picture
 
 **You should see:** your details on the right side of the My Brand page.
