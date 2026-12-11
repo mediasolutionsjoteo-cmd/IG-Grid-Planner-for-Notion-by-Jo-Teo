@@ -134,7 +134,7 @@ Still on the **IG Grid** page:
 
 **You should see:** IG Grid Planner listed on that tab.
 
-> No Access tab? Do it from the page instead: open your **IG Grid Planner** page, click **•••** at the top right, scroll down to **Connections** (or **Add connections**), search `IG Grid`, click it, then click **Confirm**.
+> No Access tab? Do it from the page instead: open your **IG Grid Planner** page, click **•••** at the top right > **More** > **Connections** > **Add connection**, search `IG Grid`, click it, then click **Confirm**.
 
 ### Step 8. Copy the link of your My Profile table
 
@@ -293,13 +293,13 @@ Your IG Grid is just a link, so you can show it on any Notion page.
 
 The grid still reads your posts, bio and highlights from your **IG Grid Planner**, so keep that page in your Notion. You can move it inside another page, just do not delete it.
 
-> Moved the IG Grid Planner page and now see an error about Notion? Open the IG Grid Planner page, click **•••** > **Connections** > search `IG Grid` > **Confirm**.
+> Moved the IG Grid Planner page and now see an error about Notion? Open the IG Grid Planner page, click **•••** > **More** > **Connections** > **Add connection** > search `IG Grid` > **Confirm**.
 
 ### Use your own content calendar
 
 Already have a content calendar in Notion? You can show it in the grid instead of the Content Bank.
 
-1. **Let the IG Grid read your calendar.** Open your calendar, click **•••** at the top right > **Connections** (or **Add connections**) > search `IG Grid` > **Confirm**
+1. **Let the IG Grid read your calendar.** Open **your own** calendar (not the Content Bank in the template), click **•••** at the top right > **More** > **Connections** > **Add connection** > search `IG Grid` > **Confirm**. Already see **IG Grid** under **Active connections**? Then this step is done
 2. **Add a "Content Database" box.** In your **My Profile** table, click **+** to add a column, pick **URL**, and name it exactly: `Content Database`
 3. **Paste your calendar's link.** On your calendar, click **•••** next to its name > **Copy link**. Paste it in the **Content Database** box of your **My Brand** row
 4. **Move the template's Content Bank out of My Brand.** The grid uses the calendar *inside* My Brand first. Open My Brand and drag the **Content Bank** to another page (or delete it if it is empty)
