@@ -282,6 +282,25 @@ On a computer, drag a post to a new spot in the grid. The dates change in Notion
 
 ## Extras
 
+### Add a client (for social media managers)
+
+Each client gets their own page with their own grid, calendar and highlights.
+
+1. Open your **IG Grid Planner** > **My Profile** table
+2. Click the small **arrow next to New** (not New itself) > **New Client**
+3. A client page opens, ready with **Content Pillars**, **IG Grid Preview**, its own **Content Calendar**, **Highlights** and a **Status Board**
+4. Follow the yellow box at the top of that page (fill in the client's details, paste their grid, add highlights, write their pillars)
+5. Open your IG Grid link (the one with your Password). At the top, pick the client > **Copy client link**
+6. On the client page, type `/embed` and paste that **client link**
+
+> Keep **My Brand** as the **first** row of My Profile. The first row is your own grid.
+>
+> The **client link** can view, approve, request revisions and comment. It cannot move or pin posts and it only shows that one client. Never send your own link (the one with your Password) to a client.
+>
+> To show a client their page: on the client page, click **Share** > **Invite** > their email > **Can comment**. Share that page only.
+
+Tip: want **New** to always make a client page? Click the arrow next to **New** > **•••** next to **New Client** > **Set as default**.
+
 ### Show the grid on another page (like your client portal)
 
 Your IG Grid is just a link, so you can show it on any Notion page.
