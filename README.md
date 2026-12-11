@@ -280,6 +280,47 @@ On a computer, drag a post to a new spot in the grid. The dates change in Notion
 
 ---
 
+## Extras
+
+### Show the grid on another page (like your client portal)
+
+Your IG Grid is just a link, so you can show it on any Notion page.
+
+1. Open the page where you want the grid
+2. Type `/embed` and press **Enter**
+3. Paste your IG Grid link (the one ending with `/?k=` and your Password)
+4. Click **Embed link**, then drag the bottom edge of the box down
+
+The grid still reads your posts, bio and highlights from your **IG Grid Planner**, so keep that page in your Notion. You can move it inside another page, just do not delete it.
+
+> Moved the IG Grid Planner page and now see an error about Notion? Open the IG Grid Planner page, click **•••** > **Connections** > search `IG Grid` > **Confirm**.
+
+### Use your own content calendar
+
+Already have a content calendar in Notion? You can show it in the grid instead of the Content Bank.
+
+1. **Let the IG Grid read your calendar.** Open your calendar, click **•••** at the top right > **Connections** (or **Add connections**) > search `IG Grid` > **Confirm**
+2. **Add a "Content Database" box.** In your **My Profile** table, click **+** to add a column, pick **URL**, and name it exactly: `Content Database`
+3. **Paste your calendar's link.** On your calendar, click **•••** next to its name > **Copy link**. Paste it in the **Content Database** box of your **My Brand** row
+4. **Move the template's Content Bank out of My Brand.** The grid uses the calendar *inside* My Brand first. Open My Brand and drag the **Content Bank** to another page (or delete it if it is empty)
+5. Click **Refresh** on your grid
+
+Your calendar needs these columns for posts to show well:
+
+| Column | Why |
+|---|---|
+| a **Date** column | Posts without a date stay hidden |
+| a column with **Caption** in its name | The caption under each post |
+| **Content Type** with Static / Carousel / Reel | Icons and the Reels tab |
+| **Status** | The status labels and filters |
+| **Reel Cover** (Files), optional | The cover photo of a reel |
+
+Put photos and videos **inside each card page**, one under the other (that is the slide order).
+
+To use **Approve** and **Request revision**, add `Approved` and `Needs Revision` as options in your Status column.
+
+---
+
 ## Something not working?
 
 | What you see | What to do |
