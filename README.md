@@ -388,10 +388,6 @@ If you change your Password, your IG Grid link changes too. Do Step 11 again wit
 
 ---
 
-## Want us to do it for you?
-
-Short on time? Jo & Teo can set it up for you. Send us a DM on Instagram: [@joandteo](https://www.instagram.com/joandteo/).
-
 ---
 
 Made by [Jo & Teo](https://www.instagram.com/joandteo/). Free to use for your own brand.
