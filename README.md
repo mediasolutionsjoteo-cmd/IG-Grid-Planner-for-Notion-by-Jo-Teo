@@ -284,22 +284,48 @@ On a computer, drag a post to a new spot in the grid. The dates change in Notion
 
 ### Add a client (for social media managers)
 
-Each client gets their own page with their own grid, calendar and highlights.
+Handling clients? Your planner can be your **client portal**.
+
+**How it works:**
+
+- Your **My Profile** table is your **client list**. Every row is one client.
+- Every client row opens into that client's own **dashboard**: their Content Pillars, IG Grid Preview, Content Calendar, Highlights and Status Board, all in one page.
+- When you add a client here, they show up in your IG Grid **by themselves**. Open your own grid link and they are already in the **Client** list at the top. Nothing to set up in Cloudflare or GitHub.
+
+**Add a new client:**
 
 1. Open your **IG Grid Planner** > **My Profile** table
 2. Click the small **arrow next to New** (not New itself) > **New Client**
-3. A client page opens, ready with **Content Pillars**, **IG Grid Preview**, its own **Content Calendar**, **Highlights** and a **Status Board**
-4. Follow the yellow box at the top of that page (fill in the client's details, paste their grid, add highlights, write their pillars)
-5. Open your IG Grid link (the one with your Password). At the top, pick the client > **Copy client link**
-6. On the client page, type `/embed` and paste that **client link**
+3. The client's dashboard is made for you, with everything already inside:
+
+   | Part | What it is for |
+   |---|---|
+   | **Content Pillars** | The client's core message and 4 pillars |
+   | **IG Grid Preview** | Their live grid (left) and their own **Content Calendar** (right) |
+   | **Highlights** | Their story highlights |
+   | **Status Board** | Their posts by status: Ideas, To Do, In Progress, Done, Needs Revision, Approved, Scheduled, Posted |
+
+4. Follow the yellow box at the top of the dashboard: type the client's name, IG handle, bio, followers, following and profile photo (in the details on the side)
+5. Open your own IG Grid link (the one with your Password). At the top, pick the client from the **Client** list > **Copy client link**
+6. Back on the client's dashboard, replace "Paste the client link here" with `/embed` + that **client link**
+7. Add the client's posts in **their** Content Calendar (not in My Brand's Content Bank). Click **Refresh** on the grid
+
+Every new client = repeat these steps. Each client has their own calendar, so their posts never mix.
+
+**Two links, two jobs:**
+
+| Link | Who uses it | What it can do |
+|---|---|---|
+| **Your link** (ends with your Password) | You only | See all clients, drag posts, pin posts, copy client links |
+| **Client link** (from Copy client link) | Your client | See only their own grid, Approve, Request revision, Comment |
+
+> Never send your own link to a client. Always use the client link.
+
+**Show the dashboard to your client:** on the client's dashboard, click **Share** > **Invite** > their email > **Can comment**. Share that page only, never the whole IG Grid Planner.
 
 > Keep **My Brand** as the **first** row of My Profile. The first row is your own grid.
->
-> The **client link** can view, approve, request revisions and comment. It cannot move or pin posts and it only shows that one client. Never send your own link (the one with your Password) to a client.
->
-> To show a client their page: on the client page, click **Share** > **Invite** > their email > **Can comment**. Share that page only.
 
-Tip: want **New** to always make a client page? Click the arrow next to **New** > **•••** next to **New Client** > **Set as default**.
+Tip: want **New** to always make a client dashboard? Click the arrow next to **New** > **•••** next to **New Client** > **Set as default**.
 
 ### Show the grid on another page (like your client portal)
 
