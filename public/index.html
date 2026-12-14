@@ -254,7 +254,54 @@
     .s-foot{padding-bottom:20px}
     .x{color:var(--ink);background:#fff;border-radius:50%;z-index:2}
     .nav{display:none}
+    /* compact (2026-12-13): smaller header so the 3x3 feed fits in a Notion embed */
+    .topbar{height:38px;font-size:15px;margin-bottom:6px}
+    .prof{padding:0 16px 8px}
+    .av-col{padding-right:18px}
+    .av{width:62px;height:62px}
+    .stats{font-size:13px;line-height:16px}
+    .stats b{font-size:15px}
+    .pbio-box.mob{padding:0 16px 8px;font-size:13px;line-height:17px}
+    .p-btns.mob{padding:0 16px 10px}
+    .p-btns.mob .pill{height:28px;font-size:13px}
+    .hls{gap:12px;padding:0 16px 10px}
+    .hl{width:52px;gap:4px} .hl i{width:52px;height:52px;padding:2px}
+    .hl small{max-width:52px;font-size:11px}
+    .tab{height:38px}
+    .tab svg{width:22px;height:22px}
+    .tools{padding:6px 16px}
+    .tools .note{display:none}
+    .topbar{position:relative}
+    .tb-ref{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;padding:6px;cursor:pointer;color:var(--ink);display:flex}
+    .tb-ref svg{width:18px;height:18px}
+    .p-btns.mob{display:none}
+    .sample{margin:0 16px 8px;padding:6px 10px;font-size:12px}
   }
+  /* Notion embed mini header (2026-12-13, Jo's reference) */
+  .emb-ref{display:none}
+  body.emb .wrap{padding:0 0 16px}
+  body.emb .topbar{display:none}
+  body.emb .prof{position:relative;align-items:center;padding:10px 12px 6px}
+  body.emb .emb-ref{display:inline-flex;position:absolute;top:8px;right:10px;height:22px;padding:0 10px;font-size:11px;border-radius:6px}
+  body.emb .av-col{padding-right:10px}
+  body.emb .av{width:42px;height:42px}
+  body.emb .av-in{font-size:15px}
+  body.emb .pinfo{padding-right:70px}
+  body.emb .stats{justify-content:flex-start;gap:10px;font-size:11px;line-height:14px}
+  body.emb .stats li{flex-direction:row;flex:none;gap:3px;align-items:baseline}
+  body.emb .stats b{font-size:11px}
+  body.emb .pbio-box.mob{padding:0 12px 6px;font-size:11px;line-height:14px}
+  body.emb .pbio{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  body.emb .hls{gap:10px;padding:0 12px 8px}
+  body.emb .hl{width:36px;gap:2px}
+  body.emb .hl i{width:36px;height:36px;padding:2px}
+  body.emb .hl small{max-width:40px;font-size:9px;font-weight:400}
+  body.emb .tab{height:30px}
+  body.emb .tab svg{width:16px;height:16px}
+  body.emb .tools{padding:4px 12px;font-size:11px}
+  body.emb .sample{margin:0 12px 6px;padding:4px 8px;font-size:11px}
+  body.emb .grid{gap:2px}
+  body.emb .grid:not(.reels) .tile, body.emb .grid:not(.reels) .skel{aspect-ratio:4/5}
   @media (prefers-reduced-motion:reduce){.skel{animation:none}.toast,.hov{transition:none}}
 </style>
 </head>
@@ -332,7 +379,7 @@
   const fmtNum = (v) => /^\d+$/.test(String(v).trim()) ? Number(v).toLocaleString('en-US') : String(v);
   // Bio like Instagram: links, emails, @mentions and #hashtags are clickable, everything else exactly as typed.
   function bioHTML(s) {
-    return esc(s).replace(/([\w.+-]+@[\w-]+(?:\.[\w-]+)+)|(https?:\/\/[^\s<]+|www\.[^\s<]+|[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,24}(?![w-])(?:\/[^\s<]*)?)|(^|[\s(])@([\w.]+)|(^|[\s(])#(\w+)/gi,
+    return esc(s).replace(/([\w.+-]+@[\w-]+(?:\.[\w-]+)+)|(https?:\/\/[^\s<]+|www\.[^\s<]+|[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,24}(?![\w-])(?:\/[^\s<]*)?)|(^|[\s(])@([\w.]+)|(^|[\s(])#(\w+)/gi,
       (m, mail, url, p1, user, p2, tag) => {
         if (mail) return `<a href="mailto:${mail}">${mail}</a>`;
         if (url) { const href = /^https?:/i.test(url) ? url : 'https://' + url; return `<a href="${href}" target="_blank" rel="noopener">${url}</a>`; }
@@ -346,8 +393,9 @@
         ${profile.category ? `<div class="pcat">${esc(profile.category)}</div>` : ''}
         ${(profile.bio || []).length ? `<div class="pbio">${bioHTML((profile.bio || []).join('\n'))}</div>` : ''}
         ${profile.link ? `<a class="plink" href="https://${esc(profile.link.replace(/^https?:\/\//,''))}" target="_blank" rel="noopener">${esc(profile.link)}</a>` : ''}`;
-    $('topbar').innerHTML = `<span>${esc(profile.handle)}</span>`;
+    $('topbar').innerHTML = `<span>${esc(profile.handle)}</span><button class="tb-ref js-refresh" title="Refresh" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>`;
     $('prof').innerHTML = `
+      <button class="pill js-refresh emb-ref">Refresh</button>
       <div class="av-col"><div class="av"><div class="av-in" ${avatarStyle()}>${avatarText()}</div></div></div>
       <div class="pinfo">
         <div class="p-top desk"><h2 class="handle">${esc(profile.handle)}</h2>
@@ -367,6 +415,7 @@
     $('hls').hidden = !hl.length;
     $('hls').innerHTML = hl.map((h, n) => `<button class="hl" data-h="${n}"><i><span ${h.image ? `style="background-image:url('${esc(h.image)}')"` : ''}></span></i><small>${esc(h.label)}</small></button>`).join('');
     $('hls').querySelectorAll('[data-h]').forEach(b => b.onclick = () => story(hl, +b.dataset.h));
+    fitFeed();
   }
 
   document.querySelectorAll('.tab').forEach(t => t.onclick = () => { state.tab = t.dataset.tab; save(); renderFilters(); renderGrid(); });
@@ -415,6 +464,14 @@
     </div>`;
   }
 
+  // In a Notion embed, narrow the whole page so 3 rows of the feed fit in the embed's height.
+  const embedded = window.self !== window.top || qs.get('fit') === '1';
+  function fitFeed() {
+    // Notion embed (narrow): small header like an IG grid widget, so 3 rows show without scrolling
+    document.body.classList.toggle('emb', embedded && innerWidth <= 735);
+  }
+  let fitT; addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(fitFeed, 150); });
+
   function renderGrid() {
     const reels = state.tab === 'reels';
     view = posts.filter(p => (reels ? p.type === 'Reel' : (state.type === 'All' || p.type === state.type)) && (state.status === 'All' || p.status === state.status)
@@ -429,7 +486,7 @@
       g.innerHTML = reels
         ? `<div class="empty" style="grid-column:1/-1"><b>No reels yet</b>Set a card's Content Type to Reel, drop the video inside the card, and add a page cover for the reel cover.</div>`
         : `<div class="empty" style="grid-column:1/-1"><b>No posts here yet</b>Add pages to your Notion content database with a Date, and drop a photo inside each page.</div>`;
-      return;
+      fitFeed(); return;
     }
     g.innerHTML = view.map(tileHTML).join('');
     g.querySelectorAll('.tile').forEach(t => {
@@ -445,6 +502,7 @@
         if (view[i]?.pinned) { toast('Pinned posts stay on top. Unpin it first to move it'); return; }
         if (from !== i) move(from, i); };
     });
+    fitFeed();
   }
 
   function sortPosts() {
