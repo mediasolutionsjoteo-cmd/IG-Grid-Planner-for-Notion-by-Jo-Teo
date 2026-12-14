@@ -281,7 +281,7 @@
   .emb-ref{display:none}
   body.emb .wrap{padding:0 0 16px}
   body.emb .topbar{display:none}
-  body.emb .prof{position:relative;align-items:center;padding:10px 12px 6px}
+  body.emb .prof{position:relative;align-items:flex-start;padding:8px 12px 6px}
   body.emb .emb-ref{display:inline-flex;position:absolute;top:8px;right:10px;height:22px;padding:0 10px;font-size:11px;border-radius:6px}
   body.emb .av-col{padding-right:10px}
   body.emb .av{width:42px;height:42px}
@@ -290,18 +290,26 @@
   body.emb .stats{justify-content:flex-start;gap:10px;font-size:11px;line-height:14px}
   body.emb .stats li{flex-direction:row;flex:none;gap:3px;align-items:baseline}
   body.emb .stats b{font-size:11px}
-  body.emb .pbio-box.mob{padding:0 12px 6px;font-size:11px;line-height:14px}
+  body.emb .mob-extra{display:none}
+  body.emb .pbio-box.desk{display:block!important;margin-top:4px;font-size:11px;line-height:14px}
   body.emb .pbio{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-  body.emb .hls{gap:10px;padding:0 12px 8px}
-  body.emb .hl{width:36px;gap:2px}
-  body.emb .hl i{width:36px;height:36px;padding:2px}
-  body.emb .hl small{max-width:40px;font-size:9px;font-weight:400}
-  body.emb .tab{height:30px}
+  body.emb .teambar{margin:6px 8px 2px;padding:3px 8px;gap:6px;font-size:11px;border-radius:8px}
+  body.emb .teambar select{padding:1px 4px;margin-left:4px}
+  body.emb .teambar .pill.sm{padding:2px 8px;font-size:11px;height:auto}
+  body.emb .teambar .tb-hint{font-size:11px}
+  body.emb .hls{gap:8px;padding:0 12px 6px}
+  body.emb .hl{width:30px}
+  body.emb .hl i{width:30px;height:30px;padding:2px}
+  body.emb .hl small{display:none}
+  body.emb .bar{display:flex;align-items:center;justify-content:space-between}
+  body.emb .tabs{flex:none}
+  body.emb .tab{flex:none;width:44px;height:30px}
   body.emb .tab svg{width:16px;height:16px}
-  body.emb .tools{padding:4px 12px;font-size:11px}
+  body.emb .tools{padding:0 8px 0 0;font-size:11px;flex-wrap:nowrap}
+  body.emb .fsel{padding:1px 8px}
   body.emb .sample{margin:0 12px 6px;padding:4px 8px;font-size:11px}
   body.emb .grid{gap:2px}
-  body.emb .grid:not(.reels) .tile, body.emb .grid:not(.reels) .skel{aspect-ratio:4/5}
+  body.emb .grid:not(.reels) .tile, body.emb .grid:not(.reels) .skel{aspect-ratio:1 / var(--r, 1.25)}
   @media (prefers-reduced-motion:reduce){.skel{animation:none}.toast,.hov{transition:none}}
 </style>
 </head>
@@ -413,7 +421,7 @@
     document.querySelectorAll('.js-refresh').forEach(b => b.onclick = () => load(true));
     const hl = profile.highlights || [];
     $('hls').hidden = !hl.length;
-    $('hls').innerHTML = hl.map((h, n) => `<button class="hl" data-h="${n}"><i><span ${h.image ? `style="background-image:url('${esc(h.image)}')"` : ''}></span></i><small>${esc(h.label)}</small></button>`).join('');
+    $('hls').innerHTML = hl.map((h, n) => `<button class="hl" data-h="${n}" title="${esc(h.label)}"><i><span ${h.image ? `style="background-image:url('${esc(h.image)}')"` : ''}></span></i><small>${esc(h.label)}</small></button>`).join('');
     $('hls').querySelectorAll('[data-h]').forEach(b => b.onclick = () => story(hl, +b.dataset.h));
     fitFeed();
   }
@@ -468,7 +476,19 @@
   const embedded = window.self !== window.top || qs.get('fit') === '1';
   function fitFeed() {
     // Notion embed (narrow): small header like an IG grid widget, so 3 rows show without scrolling
-    document.body.classList.toggle('emb', embedded && innerWidth <= 735);
+    const emb = embedded && innerWidth <= 735;
+    document.body.classList.toggle('emb', emb);
+    const bar = document.querySelector('.bar'), tools = document.querySelector('.tools'), g = $('grid');
+    if (emb && tools.parentNode !== bar) bar.appendChild(tools);           // filters on the same line as the tabs
+    if (!emb && tools.parentNode === bar) bar.after(tools);
+    if (!g) return;
+    g.style.removeProperty('--r');
+    if (!emb || state.tab === 'reels') return;
+    // tile height: 4:5 when there is room, down to square so 3 full rows fit in the embed
+    const tileW = (g.getBoundingClientRect().width - 4) / 3;
+    const rowH = (innerHeight - (g.getBoundingClientRect().top + scrollY) - 8) / 3;
+    const r = Math.max(1, Math.min(1.25, rowH / tileW));
+    g.style.setProperty('--r', r.toFixed(3));
   }
   let fitT; addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(fitFeed, 150); });
 
@@ -810,7 +830,7 @@
       const bar = $('teambar');
       bar.innerHTML = `<label>Client <select id="tbSel"><option value="">Choose a client</option>${cl.map(c => `<option value="${c.id}" ${cur && cur.id === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
         ${cur ? `<button class="pill sm" id="tbTeam">Copy team embed link</button><button class="pill sm" id="tbClient">Copy client link</button>` : '<span class="tb-hint">Pick a client to see their grid and links</span>'}`;
-      bar.hidden = false;
+      bar.hidden = false; fitFeed();
       $('tbSel').onchange = (e) => { const c = cl.find(x => x.id === e.target.value); if (c) location.href = c.teamLink; };
       const copy = async (t, msg) => { try { await navigator.clipboard.writeText(t); toast(msg); } catch { prompt('Copy this link:', t); } };
       if (cur) {
