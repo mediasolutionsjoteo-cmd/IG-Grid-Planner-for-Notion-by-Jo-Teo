@@ -528,6 +528,8 @@
   function sortPosts() {
     posts.sort((a, b) => {
       if (!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1;
+      // Pinned posts: first pinned stays first, later pins follow (like the order they were pinned in).
+      if (a.pinned && (a.pinOrder || 0) !== (b.pinOrder || 0)) return (a.pinOrder || 0) - (b.pinOrder || 0);
       if (a.date && b.date) return a.date < b.date ? 1 : a.date > b.date ? -1 : 0;
       if (a.date) return -1; if (b.date) return 1;
       return (b.created || '').localeCompare(a.created || '');
@@ -568,7 +570,9 @@
   async function togglePin(p) {
     const on = !p.pinned;
     if (on && posts.filter(x => x.pinned).length >= 3) { toast('You can pin up to 3 posts. Unpin one first'); return; }
-    p.pinned = on; closePost(); sortPosts(); renderGrid();
+    const oldOrder = p.pinOrder;
+    p.pinned = on; p.pinOrder = on ? Math.max(0, ...posts.filter(x => x.pinned && x !== p).map(x => x.pinOrder || 0)) + 1 : null;
+    closePost(); sortPosts(); renderGrid();
     toast(on ? 'Pinning...' : 'Unpinning...');
     try {
       const r = await fetch(api('/api/pin'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: p.id, pinned: on }) });
@@ -576,7 +580,7 @@
       if (!r.ok) throw new Error(j.error || 'Could not save');
       toast(sample ? (on ? 'Pinned (sample only)' : 'Unpinned (sample only)') : on ? 'Pinned to the top of the grid' : 'Unpinned');
     } catch (err) {
-      p.pinned = !on; sortPosts(); renderGrid();
+      p.pinned = !on; p.pinOrder = oldOrder; sortPosts(); renderGrid();
       toast('Not saved: ' + err.message);
     }
   }
