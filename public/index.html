@@ -108,8 +108,8 @@
   .credit a{color:var(--muted);font-weight:600}
   /* Drag feedback (team view): grab cursor + "Drag to move" on hover, the lifted post is dashed,
      the spot under the mouse says "Drop here", pinned posts fade, and the moved post flashes where it landed. */
-  .tile[draggable="true"]{cursor:grab}
-  .tile[draggable="true"]:active{cursor:grabbing}
+  .tile[data-drag="1"]{cursor:grab}
+  .tile img,.tile video{-webkit-user-drag:none;user-select:none}
   .grab{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:5px;
     background:rgba(255,255,255,.95);color:var(--ink);font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;
     opacity:0;transition:opacity .15s;pointer-events:none;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.2)}
@@ -117,14 +117,19 @@
   @media (hover:hover){.tile:hover .grab{opacity:1}}
   .grid.drag-on .tile > *{pointer-events:none}
   .grid.drag-on .grab,.grid.drag-on .hov{opacity:0!important}
-  .grid.drag-on .tile[draggable="false"]{opacity:.4}
-  .tile.dragging > *{opacity:.35}
-  .tile.dragging{outline:3px dashed var(--accent);outline-offset:-3px}
+  .grid.drag-on .tile[data-drag="0"]{opacity:.4}
+  .tile.dragging > *{opacity:.15}
+  .tile.dragging{outline:3px dashed var(--accent);outline-offset:-3px;background:#eef6fe}
   .tile.over{box-shadow:inset 0 0 0 3px var(--accent)}
   .tile.over::before{content:'';position:absolute;inset:0;background:rgba(0,149,246,.18)}
-  .tile.dragging::after,.tile.over::after{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:6px 12px;border-radius:999px;
+  .tile.over::after{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:6px 12px;border-radius:999px;
     font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.2)}
-  .tile.dragging::after{content:'Moving';background:#fff;color:var(--accent)}
+  /* The post you hold floats as a card under the mouse, then glides into its new spot. */
+  .fly{position:fixed;left:0;top:0;z-index:20;pointer-events:none;margin:0;border-radius:8px;overflow:hidden;aspect-ratio:auto!important;
+    box-shadow:0 22px 45px rgba(0,0,0,.35),0 6px 14px rgba(0,0,0,.2);will-change:transform}
+  .fly .hov,.fly .grab{display:none}
+  .fly.glide{transition:transform .2s ease-out,box-shadow .2s ease-out,border-radius .2s}
+  body.grabbing,body.grabbing *{cursor:grabbing!important;user-select:none}
   .tile.over::after{content:'Drop here';background:var(--accent);color:#fff}
   .tile.landed{animation:landed 1.2s ease-out}
   @keyframes landed{0%,35%{box-shadow:inset 0 0 0 4px var(--accent)}100%{box-shadow:inset 0 0 0 0 transparent}}
@@ -513,7 +518,7 @@
     const cap = p.caption ? p.caption : p.name;
     const rv = p.review === 'approved' ? `<span class="rv approved">${ICON.check}Approved</span>`
       : p.review === 'revise' ? `<span class="rv revise">${ICON.pen}Revise</span>` : '';
-    return `<div class="tile" tabindex="0" draggable="${role === 'owner' && !p.pinned}" data-i="${i}" role="button" aria-label="${esc(p.name)}">
+    return `<div class="tile" tabindex="0" draggable="false" data-drag="${role === 'owner' ? (p.pinned ? 0 : 1) : ''}" data-i="${i}" role="button" aria-label="${esc(p.name)}">
       ${inner}${rv}
       ${state.tab === 'reels' && !p.pinned ? `<span class="playc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>`
         : icon ? `<span class="ico ${m || p.thumb ? '' : 'dark'}">${icon}</span>` : ''}
@@ -562,19 +567,70 @@
     g.innerHTML = view.map(tileHTML).join('');
     g.querySelectorAll('.tile').forEach(t => {
       const i = +t.dataset.i;
-      t.onclick = () => openPost(i);
+      t.onclick = () => { if (dragJustEnded) return; openPost(i); };
       t.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPost(i); } };
       if (role !== 'owner') return;
-      t.ondragstart = (e) => { if (view[i]?.pinned) { e.preventDefault(); return; } t.classList.add('dragging'); e.dataTransfer.setData('text/plain', String(i)); e.dataTransfer.effectAllowed = 'move';
-        setTimeout(() => g.classList.add('drag-on'), 0); };
-      t.ondragend = () => { t.classList.remove('dragging'); g.classList.remove('drag-on'); g.querySelectorAll('.over').forEach(x => x.classList.remove('over')); };
-      t.ondragover = (e) => { if (view[i]?.pinned || t.classList.contains('dragging')) return; e.preventDefault(); t.classList.add('over'); };
-      t.ondragleave = () => t.classList.remove('over');
-      t.ondrop = (e) => { e.preventDefault(); t.classList.remove('over'); const from = +e.dataTransfer.getData('text/plain');
-        if (view[i]?.pinned) { toast('Pinned posts stay on top. Unpin it first to move it'); return; }
-        if (from !== i) move(from, i); };
+      t.onpointerdown = (e) => startDrag(e, t, i);
     });
     fitFeed();
+  }
+
+  // Mouse drag with a floating card (the real post follows the mouse, like picking up a photo).
+  let dragJustEnded = false, dragEnd = null;
+  function startDrag(e, t, i) {
+    if (e.button !== 0 || e.pointerType === 'touch' || view[i]?.pinned) return;
+    dragEnd?.(false); // only one drag at a time
+    try { t.setPointerCapture(e.pointerId); } catch {} // still get the mouse-up if it is released outside the embed
+    const g = $('grid'), sx = e.clientX, sy = e.clientY;
+    let fly = null, target = null, offX = 0, offY = 0, lx = sx, ly = sy, raf = 0;
+    const place = () => {
+      raf = 0;
+      fly.style.transform = `translate(${lx - offX}px,${ly - offY}px) rotate(3deg) scale(1.05)`;
+      const el = document.elementFromPoint(lx, ly)?.closest('.tile');
+      const ok = el && el !== t && g.contains(el) && el.dataset.drag === '1' ? el : null;
+      if (ok !== target) { target?.classList.remove('over'); target = ok; target?.classList.add('over'); }
+      if (ly < 50) scrollBy(0, -14); else if (ly > innerHeight - 50) scrollBy(0, 14);
+    };
+    const onMove = (ev) => {
+      if (!ev.buttons) { end(true); return; } // button already released (missed mouse-up)
+      lx = ev.clientX; ly = ev.clientY;
+      if (!fly) {
+        if (Math.hypot(lx - sx, ly - sy) < 6) return;
+        const r = t.getBoundingClientRect();
+        offX = sx - r.left; offY = sy - r.top;
+        fly = t.cloneNode(true); fly.className = 'tile fly'; fly.removeAttribute('tabindex');
+        fly.style.width = r.width + 'px'; fly.style.height = r.height + 'px';
+        fly.querySelectorAll('video').forEach(v => v.pause());
+        document.body.appendChild(fly);
+        t.classList.add('dragging'); g.classList.add('drag-on'); document.body.classList.add('grabbing');
+      }
+      if (!raf) raf = requestAnimationFrame(place);
+    };
+    const end = (drop) => {
+      removeEventListener('pointermove', onMove); removeEventListener('pointerup', onUp); removeEventListener('keydown', onKey);
+      removeEventListener('pointercancel', onCancel); removeEventListener('blur', onCancel);
+      dragEnd = null;
+      if (!fly) return;
+      cancelAnimationFrame(raf);
+      dragJustEnded = true; setTimeout(() => { dragJustEnded = false; }, 50);
+      const to = drop && target ? +target.dataset.i : -1;
+      const home = (to >= 0 ? target : t).getBoundingClientRect();
+      fly.classList.add('glide');
+      fly.style.transform = `translate(${home.left}px,${home.top}px)`;
+      fly.style.width = home.width + 'px'; fly.style.height = home.height + 'px';
+      fly.style.boxShadow = 'none'; fly.style.borderRadius = '0';
+      setTimeout(() => {
+        fly.remove(); document.body.classList.remove('grabbing');
+        t.classList.remove('dragging'); g.classList.remove('drag-on'); target?.classList.remove('over');
+        if (to >= 0 && to !== i) move(i, to);
+      }, 200);
+    };
+    const onUp = () => end(true);
+    const onKey = (ev) => { if (ev.key === 'Escape') end(false); };
+    const onCancel = () => end(false);
+    dragEnd = end;
+    addEventListener('pointermove', onMove); addEventListener('pointerup', onUp); addEventListener('keydown', onKey);
+    addEventListener('pointercancel', onCancel); addEventListener('blur', onCancel);
   }
 
   function sortPosts() {
