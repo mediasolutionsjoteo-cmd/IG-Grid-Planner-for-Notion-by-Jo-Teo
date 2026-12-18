@@ -312,7 +312,7 @@
   .lockb svg{width:12px;height:12px}
   .unl{position:fixed;inset:0;z-index:11;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}
   .unl[hidden]{display:none}
-  .unl form{background:#fff;color:var(--ink);border-radius:12px;padding:16px;width:100%;max-width:340px;display:flex;flex-direction:column;gap:10px;font-size:13px}
+  .unl .unlbox{background:#fff;color:var(--ink);border-radius:12px;padding:16px;width:100%;max-width:340px;display:flex;flex-direction:column;gap:10px;font-size:13px}
   .unl b{font-size:14px}
   .unl p{margin:0;color:#737373;line-height:1.4}
   .unl input{font:inherit;padding:8px 10px;border:1px solid #dbdbdb;border-radius:8px;width:100%;box-sizing:border-box}
@@ -383,12 +383,12 @@
 </div>
 <div class="toast" id="toast"></div>
 <button class="lockb" id="lockb" hidden></button>
-<div class="unl" id="unl" hidden><form id="unlf">
+<div class="unl" id="unl" hidden><div class="unlbox" id="unlf">
   <b>Team unlock</b>
   <p>Paste your team link to drag and pin posts here. Only this computer remembers it. Your client still sees the view-only grid.</p>
   <input id="unli" type="password" autocomplete="off" placeholder="Paste your team link">
-  <div class="row"><button type="button" id="unlx">Cancel</button><button class="go" type="submit">Unlock</button></div>
-</form></div>
+  <div class="row"><button type="button" id="unlx">Cancel</button><button class="go" type="button" id="unlgo">Unlock</button></div>
+</div></div>
 
 <script>
 (() => {
@@ -996,8 +996,9 @@
     $('unl').hidden = false; $('unli').value = ''; $('unli').focus();
   };
   $('unlx').onclick = () => { $('unl').hidden = true; };
-  $('unlf').onsubmit = async (e) => {
-    e.preventDefault();
+  $('unli').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); unlock(); } };
+  $('unlgo').onclick = () => unlock();
+  async function unlock() {
     const raw = $('unli').value.trim();
     let k = raw;
     try { k = new URL(raw).searchParams.get('k') || ''; } catch {}
@@ -1008,7 +1009,7 @@
       if (!r.ok || j.role !== 'owner') throw new Error();
       setTeam(k); toast('Team mode on. You can drag and pin here now');
     } catch { toast('That team link did not work. Copy it again'); }
-  };
+  }
 
   async function load(manual) {
     $('grid').innerHTML = Array.from({ length: 9 }, () => '<div class="skel"></div>').join('');
