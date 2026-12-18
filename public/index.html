@@ -108,7 +108,7 @@
   .credit a{color:var(--muted);font-weight:600}
   /* Drag feedback (team view): grab cursor + "Drag to move" on hover, the lifted post is dashed,
      the spot under the mouse says "Drop here", pinned posts fade, and the moved post flashes where it landed. */
-  .tile[data-drag="1"]{cursor:grab}
+  .tile[data-drag="1"]{cursor:grab;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
   .tile img,.tile video{-webkit-user-drag:none;user-select:none}
   .grab{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:5px;
     background:rgba(255,255,255,.95);color:var(--ink);font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;
@@ -304,10 +304,12 @@
   }
   /* Notion embed mini header (2026-12-13, Jo's reference) */
   /* Team unlock: a faint lock on client links; the team pastes their team link once to drag and pin here. */
-  .lockb{position:fixed;left:8px;bottom:8px;z-index:9;width:26px;height:26px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);
-    display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.35;padding:0}
-  .lockb:hover,.lockb.on{opacity:1}
-  .lockb svg{width:13px;height:13px}
+  .lockb{position:fixed;left:8px;bottom:8px;z-index:9;height:26px;border-radius:999px;border:1px solid #dbdbdb;background:#fff;color:var(--ink);
+    display:flex;align-items:center;gap:4px;cursor:pointer;opacity:.75;padding:0 10px 0 8px;font:inherit;font-size:11px;font-weight:600;
+    box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .lockb:hover{opacity:1}
+  .lockb.on{opacity:1;background:var(--accent);border-color:var(--accent);color:#fff}
+  .lockb svg{width:12px;height:12px}
   .unl{position:fixed;inset:0;z-index:11;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}
   .unl[hidden]{display:none}
   .unl form{background:#fff;color:var(--ink);border-radius:12px;padding:16px;width:100%;max-width:340px;display:flex;flex-direction:column;gap:10px;font-size:13px}
@@ -398,8 +400,9 @@
   const clientLink = !KEY && !!qs.get('c') && !!qs.get('s');
   const store = { get() { try { return localStorage.getItem(LOCK_ID) || ''; } catch { return ''; } },
     set(v) { try { v ? localStorage.setItem(LOCK_ID, v) : localStorage.removeItem(LOCK_ID); } catch {} } };
-  const TEAM = clientLink ? store.get() : '';
-  const AUTH = ['k', 'c', 's'].filter(n => qs.get(n)).map(n => n + '=' + encodeURIComponent(qs.get(n))).join('&')
+  let TEAM = clientLink ? store.get() : '';
+  const BASE_AUTH = ['k', 'c', 's'].filter(n => qs.get(n)).map(n => n + '=' + encodeURIComponent(qs.get(n))).join('&');
+  let AUTH = ['k', 'c', 's'].filter(n => qs.get(n)).map(n => n + '=' + encodeURIComponent(qs.get(n))).join('&')
     + (TEAM ? '&k=' + encodeURIComponent(TEAM) : '');
   const api = (p) => p + (p.includes('?') ? '&' : '?') + AUTH;
   const $ = (id) => document.getElementById(id);
@@ -575,14 +578,16 @@
     fitFeed();
   }
 
-  // Mouse drag with a floating card (the real post follows the mouse, like picking up a photo).
+  // Drag with a floating card (the real post follows the mouse or finger, like picking up a photo).
+  // Mouse: press and move. Phone/tablet: press and hold a moment, then drag (a quick swipe still scrolls).
   let dragJustEnded = false, dragEnd = null;
   function startDrag(e, t, i) {
-    if (e.button !== 0 || e.pointerType === 'touch' || view[i]?.pinned) return;
+    if ((e.pointerType === 'mouse' && e.button !== 0) || view[i]?.pinned) return;
     dragEnd?.(false); // only one drag at a time
-    try { t.setPointerCapture(e.pointerId); } catch {} // still get the mouse-up if it is released outside the embed
+    const touch = e.pointerType !== 'mouse';
+    try { if (!touch) t.setPointerCapture(e.pointerId); } catch {} // still get the mouse-up if it is released outside the embed
     const g = $('grid'), sx = e.clientX, sy = e.clientY;
-    let fly = null, target = null, offX = 0, offY = 0, lx = sx, ly = sy, raf = 0;
+    let fly = null, target = null, offX = 0, offY = 0, lx = sx, ly = sy, raf = 0, hold = 0;
     const place = () => {
       raf = 0;
       fly.style.transform = `translate(${lx - offX}px,${ly - offY}px) rotate(3deg) scale(1.05)`;
@@ -591,46 +596,65 @@
       if (ok !== target) { target?.classList.remove('over'); target = ok; target?.classList.add('over'); }
       if (ly < 50) scrollBy(0, -14); else if (ly > innerHeight - 50) scrollBy(0, 14);
     };
+    const lift = () => {
+      const r = t.getBoundingClientRect();
+      offX = sx - r.left; offY = sy - r.top;
+      fly = t.cloneNode(true); fly.className = 'tile fly'; fly.removeAttribute('tabindex');
+      fly.style.width = r.width + 'px'; fly.style.height = r.height + 'px';
+      fly.querySelectorAll('video').forEach(v => v.pause());
+      document.body.appendChild(fly);
+      t.classList.add('dragging'); g.classList.add('drag-on'); document.body.classList.add('grabbing');
+      if (touch) navigator.vibrate?.(15);
+      place();
+    };
     const onMove = (ev) => {
-      if (!ev.buttons) { end(true); return; } // button already released (missed mouse-up)
+      if (ev.pointerId !== e.pointerId) return;
+      if (!touch && !ev.buttons) { end(true); return; } // button already released (missed mouse-up)
       lx = ev.clientX; ly = ev.clientY;
       if (!fly) {
-        if (Math.hypot(lx - sx, ly - sy) < 6) return;
-        const r = t.getBoundingClientRect();
-        offX = sx - r.left; offY = sy - r.top;
-        fly = t.cloneNode(true); fly.className = 'tile fly'; fly.removeAttribute('tabindex');
-        fly.style.width = r.width + 'px'; fly.style.height = r.height + 'px';
-        fly.querySelectorAll('video').forEach(v => v.pause());
-        document.body.appendChild(fly);
-        t.classList.add('dragging'); g.classList.add('drag-on'); document.body.classList.add('grabbing');
+        const far = Math.hypot(lx - sx, ly - sy);
+        if (touch) { if (far > 10) end(false); return; } // finger moved before the hold: it is a scroll
+        if (far < 6) return;
+        lift();
       }
       if (!raf) raf = requestAnimationFrame(place);
     };
+    // While a card is held on a phone, stop the page from scrolling under the finger.
+    const noScroll = (ev) => { if (fly) ev.preventDefault(); };
+    const noMenu = (ev) => ev.preventDefault();
     const end = (drop) => {
+      clearTimeout(hold);
       removeEventListener('pointermove', onMove); removeEventListener('pointerup', onUp); removeEventListener('keydown', onKey);
       removeEventListener('pointercancel', onCancel); removeEventListener('blur', onCancel);
+      document.removeEventListener('touchmove', noScroll); t.removeEventListener('contextmenu', noMenu);
       dragEnd = null;
       if (!fly) return;
       cancelAnimationFrame(raf);
-      dragJustEnded = true; setTimeout(() => { dragJustEnded = false; }, 50);
+      dragJustEnded = true; setTimeout(() => { dragJustEnded = false; }, 400);
       const to = drop && target ? +target.dataset.i : -1;
       const home = (to >= 0 ? target : t).getBoundingClientRect();
       fly.classList.add('glide');
       fly.style.transform = `translate(${home.left}px,${home.top}px)`;
       fly.style.width = home.width + 'px'; fly.style.height = home.height + 'px';
       fly.style.boxShadow = 'none'; fly.style.borderRadius = '0';
+      const f = fly;
       setTimeout(() => {
-        fly.remove(); document.body.classList.remove('grabbing');
+        f.remove(); document.body.classList.remove('grabbing');
         t.classList.remove('dragging'); g.classList.remove('drag-on'); target?.classList.remove('over');
         if (to >= 0 && to !== i) move(i, to);
       }, 200);
     };
-    const onUp = () => end(true);
+    const onUp = (ev) => { if (ev.pointerId === e.pointerId) end(true); };
     const onKey = (ev) => { if (ev.key === 'Escape') end(false); };
     const onCancel = () => end(false);
     dragEnd = end;
     addEventListener('pointermove', onMove); addEventListener('pointerup', onUp); addEventListener('keydown', onKey);
     addEventListener('pointercancel', onCancel); addEventListener('blur', onCancel);
+    if (touch) {
+      document.addEventListener('touchmove', noScroll, { passive: false });
+      t.addEventListener('contextmenu', noMenu);
+      hold = setTimeout(lift, 350);
+    }
   }
 
   function sortPosts() {
@@ -955,15 +979,20 @@
   }
 
   const LOCK_SVG = (open) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="${open ? 'M8 11V7a4 4 0 0 1 7.8-1.2' : 'M8 11V7a4 4 0 0 1 8 0v4'}"/></svg>`;
+  function setTeam(k) {
+    TEAM = k; store.set(k);
+    AUTH = BASE_AUTH + (k ? '&k=' + encodeURIComponent(k) : '');
+    $('unl').hidden = true; load();
+  }
   function setLock() {
     const b = $('lockb');
     if (!clientLink) { b.hidden = true; return; }
-    b.hidden = false; b.classList.toggle('on', !!TEAM); b.innerHTML = LOCK_SVG(!!TEAM);
+    b.hidden = false; b.classList.toggle('on', !!TEAM); b.innerHTML = LOCK_SVG(!!TEAM) + (TEAM ? 'Team mode' : 'Team');
     b.title = TEAM ? 'Team mode on. Click to go back to the client view' : 'Team unlock';
     b.setAttribute('aria-label', b.title);
   }
   $('lockb').onclick = () => {
-    if (TEAM) { store.set(''); location.reload(); return; } // back to the client view
+    if (TEAM) { setTeam(''); return; } // back to the client view
     $('unl').hidden = false; $('unli').value = ''; $('unli').focus();
   };
   $('unlx').onclick = () => { $('unl').hidden = true; };
@@ -974,10 +1003,10 @@
     try { k = new URL(raw).searchParams.get('k') || ''; } catch {}
     if (!k) { toast('That is not the team link. Copy it from your team page'); return; }
     try {
-      const r = await fetch('/api/posts?' + AUTH + '&k=' + encodeURIComponent(k), { cache: 'no-store' });
+      const r = await fetch('/api/posts?' + BASE_AUTH + '&k=' + encodeURIComponent(k), { cache: 'no-store' });
       const j = await r.json();
       if (!r.ok || j.role !== 'owner') throw new Error();
-      store.set(k); location.reload();
+      setTeam(k); toast('Team mode on. You can drag and pin here now');
     } catch { toast('That team link did not work. Copy it again'); }
   };
 
@@ -988,14 +1017,14 @@
       const j = await r.json();
       if (!r.ok) throw new Error(j.error || 'Could not load posts');
       posts = j.posts || []; sample = !!j.sample; role = j.role || 'owner';
-      if (TEAM && role !== 'owner') { store.set(''); location.reload(); return; } // old or wrong team link
+      if (TEAM && role !== 'owner') { setTeam(''); return; } // old or wrong team link
       setLock();
       posts.forEach(p => { p.raw = p.media || []; if (sample) p.mediaLoaded = true; finishPost(p); });
       loadMedia(++loadGen);
       if (j.profile) { profile = { ...profile, ...j.profile }; renderProfile(); }
       if (role === 'owner' && !sample && !teamLoaded && !TEAM) loadTeamBar(j.client);
       $('note').textContent = role === 'owner'
-        ? 'Drag a post to a new spot to change its date. Open a post to pin it (up to 3). Posts without a Date stay hidden.'
+        ? 'Drag a post to a new spot to change its date (on a phone: press and hold, then drag). Open a post to pin it (up to 3). Posts without a Date stay hidden.'
         : 'Click a post to see it full size, then Approve, Request revision, or leave a comment.';
       $('sample').hidden = !sample;
       sortPosts(); renderGrid();
