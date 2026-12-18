@@ -230,6 +230,8 @@ Example:
 
 **You should see:** your Instagram grid inside Notion. You are done!
 
+> In a narrow Notion column the grid switches to a small header (name and bio beside the photo) so 3 full rows of posts fit in the box. Make the box as tall as Notion allows.
+
 ---
 
 ## How to use it every day
@@ -272,11 +274,29 @@ Click **Approve** or **Request revision** on a post in the grid, and the card mo
 2. Click **Pin post**. It moves to the top of the grid with a pin icon
 3. To remove it, open it again and click **Unpin post**
 
-The first time you pin, a **Pinned** checkbox column is added to your Content Bank. You can also tick it there.
+Pinned posts stay in the order you pinned them: the **first** post you pin stays first, and the next pins go after it.
+
+The first time you pin, two columns are added to your Content Bank: **Pinned** (checkbox) and **Pin Order** (1, 2, 3). You can hide them in Notion. Pinned posts cannot be dragged. Unpin a post first to move it.
 
 ### Change the order of your feed
 
-On a computer, drag a post to a new spot in the grid. The dates change in Notion too. (Your posts need a Date first.)
+Move posts right inside the grid, and the dates change in your Content Bank too.
+
+**On a computer**
+1. Point at a post. You will see **Drag to move**
+2. Press and drag it. The post lifts up like a card and follows your mouse
+3. The spot under your mouse says **Drop here**. Let go
+4. The post slides into its new spot, and the toast says **Moved**
+
+**On a phone**
+1. **Press and hold** a post for a moment until it lifts up
+2. Drag it to the new spot and let go
+
+A quick swipe still scrolls the page, so you will not move a post by accident. Press **Esc** (computer) while dragging to cancel.
+
+How the dates work: the dates stay in their places and the posts trade spots. Example: you have posts on Dec 1, Dec 5 and Dec 10. Drag the Dec 1 post to the Dec 10 spot, and it takes Dec 10 while the other two move up one date.
+
+> Only posts with a **Date** show in the grid and can be moved.
 
 ---
 
@@ -317,7 +337,9 @@ Every new client = repeat these steps. Each client has their own calendar, so th
 | Link | Who uses it | What it can do |
 |---|---|---|
 | **Your link** (ends with your Password) | You only | See all clients, drag posts, pin posts, copy client links |
-| **Client link** (from Copy client link) | Your client | See only their own grid, Approve, Request revision, Comment |
+| **Client link** (from Copy client link) | Your client | See only their own grid, drag their posts (this changes their dates), Approve, Request revision, Comment. No pinning |
+
+> A client link only opens that one client. Clients never see your other clients, and they can only move posts in their own calendar.
 
 > Never send your own link to a client. Always use the client link.
 
@@ -376,6 +398,8 @@ To use **Approve** and **Request revision**, add `Approved` and `Needs Revision`
 | An error about Notion | Do Step 7 again, and check you copied the whole Key |
 | A post does not show | Make sure it is inside Content Bank in My Brand, then click Refresh |
 | Photos do not show | Photos must be inside the card. Wait a few seconds after Refresh |
+| A post will not move | It needs a Date. Pinned posts cannot move: unpin it first. On a phone, press and hold before you drag |
+| The grid in Notion looks old | Click ••• on the embed > Reload |
 
 ### Change your Key, Link or Password later
 
