@@ -130,7 +130,7 @@
   .fly .hov,.fly .grab{display:none}
   .fly.glide{transition:transform .2s ease-out,box-shadow .2s ease-out,border-radius .2s}
   body.grabbing,body.grabbing *{cursor:grabbing!important;user-select:none}
-  .tile.over::after{content:'Drop here';background:var(--accent);color:#fff}
+  .tile.over::after{content:'Swap here';background:var(--accent);color:#fff}
   .tile.landed{animation:landed 1.2s ease-out}
   @keyframes landed{0%,35%{box-shadow:inset 0 0 0 4px var(--accent)}100%{box-shadow:inset 0 0 0 0 transparent}}
   .pinb{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font:inherit;font-size:12px;font-weight:600;padding:6px 12px;
@@ -635,31 +635,25 @@
     });
   }
 
-  // Drag a post to a new spot: the post moves there and the dates stay in their slots
-  // (newest date first, like the grid). Posts after the last date slot get no date.
+  // Drag a post onto another post: the two trade places (their dates swap), nothing else moves.
   async function move(from, to) {
-    const free = view.filter(p => !p.pinned);
-    const a = free.indexOf(view[from]), b = free.indexOf(view[to]);
-    if (a < 0 || b < 0) return;
-    const list = [...free];
-    const [it] = list.splice(a, 1);
-    list.splice(b, 0, it);
-    const slots = free.map(p => p.date).filter(Boolean).sort((a, b) => b.localeCompare(a));
-    if (!slots.length) { toast('Add a Date to these posts in Notion first, then drag to rearrange'); return; }
-    const changes = [];
-    list.forEach((p, k) => { const nd = k < slots.length ? slots[k] : null; if (nd !== p.date) changes.push({ p, old: p.date, date: nd }); });
-    if (!changes.length) return;
+    const it = view[from], other = view[to];
+    if (!it || !other || it === other || it.pinned || other.pinned) return;
+    if (!it.date || !other.date) { toast('Add a Date to these posts in Notion first, then drag to rearrange'); return; }
+    if (it.date === other.date) { toast('These two posts have the same date'); return; }
+    const changes = [{ p: it, old: it.date, date: other.date }, { p: other, old: other.date, date: it.date }];
     changes.forEach(c => { c.p.date = c.date; });
     sortPosts(); renderGrid();
     const landed = $('grid').querySelector(`.tile[data-i="${view.indexOf(it)}"]`);
     if (landed) landed.classList.add('landed');
+    $('grid').querySelector(`.tile[data-i="${view.indexOf(other)}"]`)?.classList.add('landed');
     toast('Saving new dates to Notion...');
     try {
       const r = await fetch(api('/api/reorder'), { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ changes: changes.map(c => ({ id: c.p.id, date: c.date })) }) });
       const j = await r.json();
       if (!r.ok) throw new Error(j.error || 'Could not save');
-      toast(sample ? 'Moved (sample only, Notion not changed)' : `Moved. ${changes.length} date${changes.length > 1 ? 's' : ''} updated in Notion`);
+      toast(sample ? 'Swapped (sample only, Notion not changed)' : 'Swapped. Both dates updated in Notion');
     } catch (err) {
       changes.forEach(c => { c.p.date = c.old; });
       sortPosts(); renderGrid();
@@ -957,8 +951,8 @@
       if (j.profile) { profile = { ...profile, ...j.profile }; renderProfile(); }
       if (role === 'owner' && !sample && !teamLoaded) loadTeamBar(j.client);
       $('note').textContent = role === 'owner'
-        ? 'Drag a post to a new spot to change its date (on a phone: press and hold, then drag). Open a post to pin it (up to 3). Posts without a Date stay hidden.'
-        : 'Drag a post to a new spot to change its date (on a phone: press and hold, then drag). Click a post to Approve, Request revision, or leave a comment.';
+        ? 'Drag a post onto another post to swap their spots and dates (on a phone: press and hold, then drag). Open a post to pin it (up to 3). Posts without a Date stay hidden.'
+        : 'Drag a post onto another post to swap their spots and dates (on a phone: press and hold, then drag). Click a post to Approve, Request revision, or leave a comment.';
       $('sample').hidden = !sample;
       sortPosts(); renderGrid();
       if (manual) toast('Updated from Notion');

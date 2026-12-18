@@ -280,21 +280,21 @@ The first time you pin, two columns are added to your Content Bank: **Pinned** (
 
 ### Change the order of your feed
 
-Move posts right inside the grid, and the dates change in your Content Bank too.
+Drag one post onto another and the two **swap places**. Their dates swap in your Content Bank too. All other posts stay where they are.
 
 **On a computer**
 1. Point at a post. You will see **Drag to move**
 2. Press and drag it. The post lifts up like a card and follows your mouse
-3. The spot under your mouse says **Drop here**. Let go
-4. The post slides into its new spot, and the toast says **Moved**
+3. Move it over the post you want to trade with. It says **Swap here**. Let go
+4. The two posts trade spots, and the message says **Swapped**
 
 **On a phone**
 1. **Press and hold** a post for a moment until it lifts up
-2. Drag it to the new spot and let go
+2. Drag it onto the post you want to trade with and let go
 
 A quick swipe still scrolls the page, so you will not move a post by accident. Press **Esc** (computer) while dragging to cancel.
 
-How the dates work: the dates stay in their places and the posts trade spots. Example: you have posts on Dec 1, Dec 5 and Dec 10. Drag the Dec 1 post to the Dec 10 spot, and it takes Dec 10 while the other two move up one date.
+Example: you have posts on Dec 1, Dec 5 and Dec 10. Drag the Dec 1 post onto the Dec 10 post. Now the first post is on Dec 10 and the other one is on Dec 1. The Dec 5 post does not move.
 
 > Only posts with a **Date** show in the grid and can be moved.
 
@@ -337,7 +337,7 @@ Every new client = repeat these steps. Each client has their own calendar, so th
 | Link | Who uses it | What it can do |
 |---|---|---|
 | **Your link** (ends with your Password) | You only | See all clients, drag posts, pin posts, copy client links |
-| **Client link** (from Copy client link) | Your client | See only their own grid, drag their posts (this changes their dates), Approve, Request revision, Comment. No pinning |
+| **Client link** (from Copy client link) | Your client | See only their own grid, swap their posts (this changes their dates), Approve, Request revision, Comment. No pinning |
 
 > A client link only opens that one client. Clients never see your other clients, and they can only move posts in their own calendar.
 
